@@ -24,7 +24,7 @@ import os
 import threading
 from typing import Iterable, Optional
 
-from esptool.cmds import attach_flash, detect_chip, flash_id, reset_chip, run_stub, write_flash
+from esptool.cmds import attach_flash, detect_chip, flash_id, reset_chip, run_stub, write_flash, erase_region
 
 from .core.log import get_logger
 from .core.exceptions import EspBootError, EspBootNotFoundError
@@ -384,3 +384,11 @@ class EspBoot:
             reset_chip(self._esp, "reset" if bootsel else "hard-reset")
         except Exception:
             pass
+
+    def flash_erase(self, addr: int, size: int) -> None:
+        if self._esp is None:
+            raise EspBootError("Device not connected")
+        try:
+            erase_region(self._esp, addr, size)
+        except Exception as e:
+            raise EspBootError(f"Failed to erase flash region at 0x{addr:X} of size {size}: {e}") from e
