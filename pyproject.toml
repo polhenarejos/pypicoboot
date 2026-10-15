@@ -16,7 +16,7 @@ authors = [
 dependencies = [
     "setuptools",
     "pyusb",
-    "esptool",
+    "esptool>=5.2.0",
     "pyserial",
 ]
 

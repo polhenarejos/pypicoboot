@@ -281,6 +281,22 @@ class EspBoot:
                 pass
         return info
 
+    def get_security_info(self) -> dict:
+        if self._esp is None:
+            raise EspBootError("Device not connected")
+        try:
+            info = self._esp.get_security_info(cache=False)
+            enabled = info["parsed_flags"]["SECURE_BOOT_EN"]
+            if not isinstance(enabled, bool):
+                raise ValueError("Invalid Secure Boot state")
+            return info
+        except Exception as e:
+            raise EspBootError(f"Unable to read ESP security state: {e}") from e
+
+    @property
+    def secure_boot_enabled(self) -> bool:
+        return self.get_security_info()["parsed_flags"]["SECURE_BOOT_EN"]
+
     def get_flash_size(self):
         if self._esp is None:
             raise EspBootError("Device not connected")
