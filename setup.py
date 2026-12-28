@@ -51,7 +51,7 @@ setup(
     version=version,
     description='Pico Boot for Python',
     license='AGPL',
-    license_files='LICENSE',
+    license_files=['LICENSE'],
     author="Pol Henarejos",
     author_email='pol.henarejos@cttc.es',
     url='https://github.com/polhenarejos/pypicoboot',
